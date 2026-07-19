@@ -1,0 +1,25 @@
+name = "RSK"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "representation-theory"]
+defaultTargets = ["Multisegment"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.0"
+
+[[lean_lib]]
+name = "Multisegment"
+roots = [
+  "Multisegment",
+  "Multisegment.Tests",
+  "Multisegment.Burge",
+  "Multisegment.Greene",
+  "Multisegment.BurgeGreene",
+  "Multisegment.Schutzenberger"
+]

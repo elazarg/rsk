@@ -1,0 +1,9 @@
+/.lake
+.claude/
+*.pdf
+paper.tex
+paper.txt
+CLAUDE.md
+AGENTS.md
+$outDir
+.tex-audit

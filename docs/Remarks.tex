@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Remarks and complements on Gurevich--Lapid},
+  pdfauthor={Elazar Gershuni},
+  pdfsubject={Combinatorial remarks on multisegment RSK and the MW step}
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{corollary}[proposition]{Corollary}
+
+\newcommand{\smlr}{\ll}
+\newcommand{\MW}{\mathcal{MW}}
+\newcommand{\MWn}{\dagger}
+\newcommand{\nMW}{\circ}
+\newcommand{\Seg}{\operatorname{Seg}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\n}{\mathfrak{n}}
+\newcommand{\la}{\mathfrak{l}}
+\newcommand{\Vien}{\mathcal{K}}
+\newcommand{\Vein}{\mathcal{K}'}
+\newcommand{\pairs}{\mathfrak{A}}
+\newcommand{\depth}{\mathfrak{d}}
+\newcommand{\Mult}{\mathfrak{M}}
+\newcommand{\nextind}[1]{#1^+}
+\newcommand{\prevind}[1]{#1^-}
+\newcommand{\Lad}{\operatorname{Lad}}
+\newcommand{\ldr}[1]{#1^{\natural}}
+\newcommand{\ldrr}[1]{\mathfrak{l}(#1)}
+\newcommand{\drv}[1]{#1'}
+
+\title{Remarks and complements on Gurevich--Lapid, \\
+\emph{RSK correspondence in the representation theory of the general
+linear group over a non-archimedean local field}}
+\author{Elazar Gershuni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent The following observations arose from a detailed Lean-assisted
+re-derivation of the combinatorics of \S\S2--3 of Gurevich--Lapid,
+\emph{Represent.\ Theory} \textbf{25} (2021), 644--678 (the modified RSK map
+$\Vien$ and the M\oe glin--Waldspurger step $\MW$). This document and the
+underlying formalization were produced primarily by Claude (Anthropic) and
+Codex (OpenAI), under the direction of Elazar Gershuni, without significant
+independent human proof review or human implementation. The
+publication-facing results are kernel-checked, but this AI-generated
+exposition should receive independent expert review before publication or
+citation. Numbering (Lemma 2.1, Lemma 2.2, Lemma 2.6, Proposition 3.3,
+Corollary 3.4, etc.) refers to the published version throughout, except in
+\S1, which concerns a discrepancy with the arXiv preprint (arXiv:1902.09180)
+specifically.
+
+\section{An erratum relative to the arXiv preprint}
+
+The published Lemma 2.6 reads, in part: for $\m\ne 0$ with $\min\m =
+\min\ldrr\m$, $d = \depth(\m)$, and $i_0 \in \depth_\m^{-1}(d)$ the index
+whose segment is $\supset$-maximal among the top fiber,
+\[
+\sum_{i \in \depth_\m^{-1}(d) \setminus \{i_0\}} \Delta_i \;=\; \drv\m,
+\]
+i.e.\ the non-maximal part of the top depth fiber is stated as being
+\emph{equal to} (not merely a sub-multisegment of) the derived
+multisegment $\drv\m$.
+
+The arXiv v1 preprint states the corresponding clause with a
+\emph{non-strict inequality} instead of an equality,
+\[
+\sum_{i \in \depth_\m^{-1}(d) \setminus \{i_0\}} \Delta_i \;\le\; \drv\m,
+\]
+with no argument given in that version for the reverse inequality. The
+published equality is correct (the formalization verifies it in full
+generality, with no restriction on $|\m|$); readers consulting only
+the freely available preprint should be aware that the corresponding
+published statement is strictly stronger, not merely differently phrased.
+
+\section{Well-definedness of the highest-ladder map is elementary}
+
+The paper defines $\Vien(\m) = (\ldrr\m, \drv\m)$ via an arbitrary choice, at
+each depth $k$, of an \emph{admissible enumeration} of the fiber
+$\depth_\m^{-1}(k)$ (a $\supset$-decreasing listing of that fiber), and
+remarks that ``it is clear that $\Vien(\m)$ is well defined,'' i.e.\ that the
+resulting pair $(\ldrr\m, \drv\m)$ does not depend on the enumeration
+chosen. No argument is given.
+
+This is true, and the reason it is true is more elementary than the rest of
+the theory built on top of it: it does not require the inductive
+machinery of \S2.4 (Lemma 2.6) or any of the later material, only the
+extremal characterization already recorded in the paper as equation
+(2.2), namely that for $i$ ranging over the leading indices $\ldr I$ of a
+depth-$k$ fiber,
+\[
+b(\Delta'_i) = \max_{j : \depth(j) = k} b(\Delta_j), \qquad e(\Delta'_i) =
+\max_{j : \depth(j) = k} e(\Delta_j).
+\]
+Two admissible enumerations of the same fiber can only disagree in how they
+order \emph{equal-valued} blocks of the fiber (since $\supset$ is a genuine
+partial order, hence antisymmetric, on segments with distinct values, any
+two admissible enumerations agree on the relative order of any two
+non-equal segments). Reordering an equal-valued block permutes which
+occurrence plays which role in the cyclic-shift construction of
+$\Delta'_i = [b(\Delta_i), e(\Delta_{\sigma(i)})]$, but every occurrence in
+such a block carries the identical segment value, so the resulting
+\emph{multiset} $\{\Delta'_i\}_{i \in I}$ --- and hence both $\ldrr\m$ and
+$\drv\m$ --- is unchanged. In particular, well-definedness of $\Vien$ follows
+directly from (2.2) together with this elementary tie-breaking observation,
+and needs no separate proof by induction on $|\m|$.
+
+\section{The mechanism behind Lemma 2.6: the cyclic shift trivializes exactly under its hypothesis}
+
+Recall the construction of $\Vien(\m) = (\ldrr\m, \drv\m)$: for a depth-$k$
+fiber admissibly enumerated as $\Delta_{i_1} \supseteq \cdots \supseteq
+\Delta_{i_l}$, one forms $\Delta'_{i_r} = [b(\Delta_{i_r}),
+e(\Delta_{i_{r+1}})]$, cyclically ($i_{l+1} := i_1$), and reads $\ldrr\m$
+off the wrap-around entries.
+
+Lemma 2.6 concerns the case $\min\m = \min\ldrr\m$. By part (1) of the
+lemma, this forces the entire top ($d(\m)$-depth) fiber to consist
+exactly of the segments with $b(\Delta_i) = \min\m$ --- every segment in
+that fiber shares the same left endpoint. Under that condition the
+cyclic-shift construction degenerates: since $b(\Delta_{i_r}) =
+b(\Delta_{i_{r+1}})$ for every $r$, the pair $[b(\Delta_{i_r}),
+e(\Delta_{i_{r+1}})]$ is not merely related to $\Delta_{i_{r+1}}$ but is
+\emph{literally equal} to it (both endpoints match). So $\Delta'_{i_r} =
+\Delta_{i_{r+1}}$ for $r = 1, \ldots, l-1$, and the wrap-around entry
+$\Delta'_{i_l} = [b(\Delta_{i_l}), e(\Delta_{i_1})] = \Delta_{i_1}$ ---
+the $\supseteq$-maximal fiber member, matching Lemma 2.6's $\Delta_{i_0}$.
+
+This identifies the actual mechanism behind Lemma 2.6: its hypothesis is
+not a convenient technical restriction that happens to make the
+induction close, it is exactly the condition under which the
+highest-ladder construction's genuinely nontrivial step (pairing one
+segment's $b$ with a \emph{different} segment's $e$) becomes invisible,
+and $\Vien$ reduces to relabeling --- every non-maximal fiber member
+passes to $\drv\m$ completely unchanged, and the maximal member becomes
+the ladder entry. This is also why Lemma 2.6(3) is an equality (see the
+erratum above) rather than merely an inclusion: under the hypothesis, the
+non-maximal fiber members do not just contribute \emph{to} $\drv\m$, they
+\emph{equal} the corresponding part of it, entry for entry. The general
+phenomenon here --- a cyclic rotation-with-endpoint-mixing construction
+collapses to a plain rotation once the list being rotated is constant in
+the coordinate being carried forward --- is elementary and has nothing
+to do with segments specifically.
+
+\section{Corollary 2.3 and Lemma 2.2(1) are the same adjacency fact at two scales}
+
+Lemma 2.2(1) states: if $\Delta_{i^\vee} \subsetneq \Delta_{i'} \subsetneq
+\Delta_i$ for $i, i' \in I$ (where $i^\vee$ is $i$'s partner under the
+cyclic-shift permutation of a fixed depth fiber), then $\depth_\m(i') <
+\depth_\m(i)$. In other words: no segment of $\m$ can be strictly wedged,
+in the $\subseteq$-order, between a fiber's canonical entry and its
+cyclic-shift partner without paying for it in strictly lower depth.
+
+Corollary 2.3 states something superficially different: depth does not
+increase when passing from $\m$ to the derived multisegment $\drv\m$,
+i.e.\ $\depth_{\drv\m}(i) \le \depth_\m(i)$ for $i$ ranging over $\drv\m$'s
+non-ladder indices. Its proof, however, bottoms out in exactly the same
+adjacency fact as Lemma 2.2(1): a hypothetical strict violation
+$\depth_{\drv\m}(j_{c+1}) < \depth_{\drv\m}(j_c)$ forces a segment of $\m$
+to be strictly wedged between two $\subseteq$-consecutive entries of a
+depth fiber's canonical enumeration in $\m$ itself --- precisely the
+configuration Lemma 2.2(1) rules out. The only difference between the two
+results is the scale at which the wedging is detected: within a single
+fiber's own cyclic pairing (Lemma 2.2(1)), versus across the boundary
+between $\m$ and its derived multisegment $\drv\m$ (Corollary 2.3). This
+confirms that the paper's placement of Corollary 2.3 immediately after
+Lemma 2.2(1) is not narrative convenience: both are instances of one
+underlying ``no segment can be wedged between two consecutive canonical
+entries'' lemma about the canonical enumeration of a depth fiber, and a
+single unified statement (parametrized by whether the comparison segment
+lives inside the same fiber or was carried over from a different
+multisegment entirely) would capture both.
+
+\section{A shared induction skeleton: Corollary 2.3 and Lemma 3.1's lower bound}
+
+Two of the harder depth-monotonicity facts in this paper's combinatorics
+--- Corollary 2.3 (depth does not increase when passing from $\m$ to
+$\drv\m$) and the lower-bound half of Lemma 3.1 ($\depth_\m(x) \le
+\depth_{\m^\MWn}(x)$, depth does not decrease when passing from $\m$ to
+its daggered multisegment $\m^\MWn$) --- are proved by the identical
+induction skeleton, despite being about different constructions ($K$'s
+derived multisegment versus $\MW$'s daggered multisegment) with different
+concrete content. Both proceed by strong induction on the target depth,
+and both reduce their inductive step to transferring a single one-step
+inequality along a $\smlr$-successor: given a comparison element one
+depth lower on the source side, produce a corresponding element at a
+depth no higher on the target side, and close by an arithmetic (indeed,
+purely linear) argument. Recognizing this as one reusable ``induction on
+depth, transfer a one-step bound along a $\smlr$-chain'' principle,
+rather than as two unrelated technical lemmas that happen to resemble
+each other, both clarifies why the two proofs feel so similar and
+suggests the principle would transfer directly to any other
+depth-monotonicity claim about a further multisegment-to-multisegment
+construction built the same way.
+
+\section{A useful fiber claim in the construction of
+\texorpdfstring{$\Vein$}{K-prime}}
+
+The paper proves that $\Vien$ (the highest-ladder map) is a bijection onto
+the permissible pairs $\pairs$ by exhibiting an explicit inverse $\Vein$.
+Given a permissible pair $(\la, \m)$ with $\la = \sum_{j \in J} \Delta_j$ a
+ladder and $\m = \sum_{i \in I} \Delta_i$, the construction defines
+\[
+g(i) = \max\{j \in J : {\overset{\leftarrow}{\Delta_i}} \smlr \Delta_j\},
+\qquad
+f(i) = \min\Big(g(i), \{f(i') - 1 : i' \in I,\ \Delta_{i'} \smlr \Delta_i\}\Big),
+\]
+a genuinely recursive definition of $f$ (each value depends on $f$ at every
+$\smlr$-predecessor of $i$). The construction then asserts, for each $j \in
+J$, that the fiber $Y_j = f^{-1}(j)$ can be written as $\{i_1, \ldots,
+i_k\}$ with
+\[
+\Delta_{i_{r+1}} \subsetneq \Delta_{i_r}, \quad r = 1, \ldots, k-1,
+\]
+i.e.\ that two \emph{distinct} elements of $\m$ sharing the same $f$-value
+are automatically $\subseteq$-comparable — $Y_j$ is a chain, not just a
+set. This is a structural fact about the level sets of a recursively defined
+function; two elements with equal $f$-value are, a priori, unrelated. The
+paper states the claim while introducing $Y_j$ without including a proof, so
+we record the short argument. (Two of the fiber's three quantitative endpoint
+bounds receive a one-line justification later in the same paragraph.)
+
+The claim is true, and the reason is worth recording since it is not
+visible from the construction alone: any two \emph{distinct} segments of
+$\Seg$ are always either $\smlr$-comparable or $\subseteq$-comparable (in
+one direction or the other) — this follows immediately from ordinary
+trichotomy applied coordinatewise to the two segments' begin- and
+end-points, and has nothing to do with $f$. Given $i_1 \ne i_2 \in I$ with
+$f(i_1) = f(i_2)$, this trichotomy leaves only two possibilities: either
+$\Delta_{i_1}, \Delta_{i_2}$ are $\subseteq$-comparable (the desired
+conclusion), or one is $\smlr$ the other, say $\Delta_{i_1} \smlr
+\Delta_{i_2}$ without loss of generality. The second case is ruled out
+directly by $f$'s own defining equation: $\Delta_{i_1} \smlr \Delta_{i_2}$
+makes $i_1$ an eligible predecessor in $f(i_2)$'s defining minimum, forcing
+$f(i_2) \le f(i_1) - 1$, strictly below $f(i_1)$ — contradicting $f(i_1) =
+f(i_2)$. So the $\smlr$-comparable case cannot occur, and the two segments
+must be $\subseteq$-comparable after all. The delicate point in making this
+rigorous is that $f$ is $\mathbb{N}$-valued, so the naive bound
+$f(i_2) \le f(i_1) - 1$ risks being vacuous under truncated subtraction
+when $f(i_1) = 0$; the fix is to establish the \emph{strict} inequality
+$f(i_2) < f(i_1)$ directly (via a lower bound $\depth_\m(\Delta) \le
+f(i)$ relating $f$ to the ordinary depth function, sharpened to a strict
+form along a single $\smlr$-step) rather than reasoning about the
+truncated subtraction at all.
+
+\section{The \texorpdfstring{$\MW$}{MW}-chain has no repeated values, and what this means for Lemma 3.1}
+
+Fix $0 \ne \m = \sum_{i \in I} \Delta_i$ and let $i_1, \dots, i_k \in I$ be
+the leading indices constructed in the definition of $\MW(\m)$, so that
+$\Delta_{i_1} \smlr \Delta_{i_2} \smlr \cdots \smlr \Delta_{i_k}$. Since
+$\smlr$ is a strict partial order on $\Seg$ (in particular irreflexive and
+transitive), the segments $\Delta_{i_1}, \dots, \Delta_{i_k}$ are
+\emph{pairwise distinct as elements of $\Seg$} --- not merely as indices in
+$I$.
+
+Consequently the entire chain-based apparatus of \S3 (the definition of
+$\MW$, and Lemma 3.1's description of how $\depth_\m$ and $\depth_{\m^\MWn}$
+compare) can be phrased purely at the level of $\Seg$-valued multisets,
+without any reference to an index set $I$ or to a choice of \emph{which}
+occurrence of a repeated segment value is being modified: the chain
+$\Delta_{i_1} + \cdots + \Delta_{i_k}$ is a genuine sub-multisegment of $\m$
+(each summand occurring in $\m$ with multiplicity at least equal to its
+multiplicity in the chain, trivially $1$ here since the values are
+distinct), and $\m - \sum_r \Delta_{i_r}$ together with the chain already
+determine, and are determined by, everything Lemma 3.1 asserts about the
+relationship between $\depth_\m$ and $\depth_{\m^\MWn}$.
+
+This is worth recording because the paper's index-based formalism for
+$\MW$ and Lemma 3.1 (occurrences $i \in I$, the leading-index set $I^*$,
+the bijections $i \mapsto \nextind i$, $i \mapsto \prevind i$) suggests that
+tracking \emph{which copy} of a repeated segment is modified is part of the
+mathematical content of Lemma 3.1. It is not: it is an artifact of using an
+indexed family $\{\Delta_i\}_{i \in I}$ (allowing repeats) to present a
+multiset, rather than working with the multiset directly. The chain
+selected by $\MW$ is automatically multiplicity-free as a set of values,
+and Lemma 3.1's content is fully captured by the multiset difference
+$\m - (\text{chain})$ versus the chain itself.
+
+By contrast, this simplification is specific to the chain construction of
+$\MW$; it does \emph{not} extend to the ``flat'' segments identified in the
+proof of Proposition 3.3(2)--(3) (segments $\Delta_j$ with $b(\Delta_j) =
+b(\Delta_i)$, $\depth(j) = \depth(i)$, $\Delta_j \subsetneq \Delta_i$ for a
+chain link $\Delta_i$), where several \emph{equal-valued} segments can
+genuinely occur at once and occurrence-identity (which copy is ``next in
+line'' to be promoted) becomes load-bearing.
+
+\section{A chain-rectification lemma underlying Lemma 3.1}
+
+The proof that $\MW$'s greedy chain construction interacts correctly with
+depth (Lemma 3.1) needs, as an auxiliary step, a fact that has nothing to
+do with segments specifically and is best isolated in general form. Fix a
+starting point $x$ and let $x = y_0 \smlr y_1 \smlr \cdots \smlr y_k$ be
+the \emph{greedy} chain from $x$: the one produced by repeatedly
+extending to a $\smlr$-successor with $e$-value minimal among valid
+continuations (this is exactly $\MW$'s leading-chain construction, run
+from $x$). The rectification fact says: any \emph{other} chain from $x$
+of comparable length can be rewritten, without shortening it or changing
+its starting point, so that from the first index where it meets
+$\{y_0, \ldots, y_k\}$ onward, it coincides with the greedy chain exactly.
+
+This is an exchange argument in the same family as the standard proofs
+that a greedy algorithm cannot be locally beaten --- the same style of
+argument used, for instance, to show a greedy interval-scheduling
+solution is optimal, or that the greedy algorithm computes a maximum-weight
+basis of a matroid: an arbitrary candidate can be transformed step by
+step to agree with the greedy choice, without ever making it worse, using
+only the greedy rule's local minimality at each step. Its proof needs
+nothing about $\Seg$'s structure beyond the ordering $\smlr$ itself and
+the greedy selection rule's local minimality; it goes through verbatim
+for any locally-greedy chain-selection procedure over any strict partial
+order with the same ``extend by successor minimizing a fixed tie-breaking
+value'' shape.
+
+\section{An explicit formula for the inverse of the
+\texorpdfstring{$\MW$}{MW} step}
+
+The paper proves that the M\oe glin--Waldspurger map $\m \mapsto \m^\#$
+(obtained by iterating $\MW$) is an involution, citing this as ``not
+obvious from the definition,'' but does not give an explicit formula for
+the pointwise inverse of a single step $\m \mapsto (\m^\MWn,
+\Delta^\nMW(\m))$. Such a formula is not hard to state once found, but the
+naive guess for it is wrong, in a way worth recording because the
+mismatch is structural rather than a matter of bookkeeping.
+
+The naive guess is: to invert $\MW$, replay the same greedy rule (minimal
+$e$ subject to $\smlr$ and the $b$-increment condition) forward on $\m^\MWn$
+starting from $b = \min \m$, treating the resulting chain as the daggered
+images to be ``grown back'' by $[a,e] \mapsto [a-1,e]$. This fails already
+for $\m = \{[1,3],[2,2]\}$: here $\MW(\m)$ has chain length $1$ (since
+$[1,3] \smlr [2,2]$ fails, as $e([1,3]) = 3 \not< 2 = e([2,2])$), so
+$\m^\MWn = \{[2,3],[2,2]\}$. At $b = 2$ there are two candidates in
+$\m^\MWn$, $[2,3]$ and $[2,2]$; the \emph{correct} daggered image is
+$[2,3]$ (the one with \emph{larger} $e$), not $[2,2]$ (the one with
+smaller $e$, which the naive minimal-$e$ rule would select).
+
+The correct rule reverses both the direction of traversal and the
+extremal condition. Given $\m^\MWn$ and $\Delta^\nMW(\m) = [\min\m, \min\m
++ k - 1]$ (equivalently, just the chain length $k$), recover the original
+chain $\Delta_{i_1}, \dots, \Delta_{i_k}$ by processing positions
+$r = k, k-1, \dots, 1$ \emph{in this order} (i.e.\ from the top of the
+chain down to the bottom), maintaining a threshold $t_{k+1} = +\infty$ and,
+at each step $r$, selecting among the segments of $\m^\MWn$ with $b$-value
+$\min\m + r - 1 + 1 = \min\m + r$ and $e$-value $< t_{r+1}$ the one with
+\emph{maximal} $e$; set $t_r$ to that $e$-value, remove the selected
+segment from the pool, replace it by $[b - 1, e]$, and continue down to
+$r = 1$. The remaining, unselected segments of $\m^\MWn$ are exactly the
+segments of $\m$ untouched by $\MW$.
+
+(Sanity check on the example above with $k = 1$: the single position $r=1$
+has threshold $t_2 = +\infty$, $b$-value $2$, and the maximal-$e$ candidate
+at $b=2$ is $[2,3]$, correctly recovered as the image of $[1,3]$.)
+
+The asymmetry --- forward selection is \emph{minimal} $e$ subject to a
+lower bound implicit in the previous choice, while backward reconstruction
+is \emph{maximal} $e$ subject to an upper bound from the subsequent choice
+--- is exactly what one should expect of inverting a greedy
+minimal-element selection under an order that is not itself preserved by
+the ``grow back'' operation $[a,e]\mapsto[a-1,e]$: growing a segment's
+bottom endpoint down by one does not change its relative $e$-order against
+the untouched segments it must be distinguished from, but it does mean the
+segment that was \emph{smallest} among forward candidates at its step is,
+after the fact, no longer distinguishable from smaller-$e$ untouched
+neighbors by a minimality condition alone --- only by the position it must
+occupy relative to the \emph{next} recovered link, which forces the
+threshold-and-maximum backward rule instead.
+
+\section{Canonical tie-breaking in sorted lists, underlying Proposition 3.3}
+
+Proposition 3.3's proof repeatedly needs to identify, among possibly
+several members of a multisegment sharing the same left endpoint $b$
+within one depth fiber, a specific distinguished occurrence: the one
+that will end up as the corresponding entry of the derived multisegment
+$\drv\m$ after $\Vien$'s cyclic-shift construction reads it off. The fact
+that pins this occurrence down reduces to a general statement about
+sorted lists, with nothing segment-specific about it.
+
+A depth fiber's canonical enumeration is sorted by $b$ ascending and,
+among ties, by $e$ descending (this is the same sort key underlying the
+cyclic-shift construction itself). For such a list: the \emph{last}
+position of a maximal run of entries sharing a given $b$-value is exactly
+the position of that run's $e$-\emph{minimal} entry, and it is an upper
+bound for the position of every entry in the run. This is nothing more
+than a standard stable-sort tie-breaking fact --- if you sort by
+$(b \text{ ascending}, e \text{ descending})$, the last element of a
+same-$b$ block is the one with the smallest $e$, because the block itself
+is internally sorted $e$-descending. It is recorded here because the
+paper's presentation, built explicitly around depth fibers and
+segments, obscures that correctness at this step reduces to nothing more
+than this elementary fact about lexicographic sorts with a
+secondary key sorted in the opposite direction from the primary one.
+
+\section{A lighter proof of two Corollary 3.4 identities}
+
+Proposition 3.3 is stated and proved as a single result with three parts,
+the third of which (used, per the proof of Corollary 3.4, for the identity
+$(\m^\MWn)' = (\drv\m)^\MWn$) constructs an explicit bijection $\tau$ of
+the index set $I$ tracking, occurrence by occurrence, how the derived
+multisegment's structure transforms under $\MW$. Corollary 3.4 packages
+three identities together --- $\ldrr\m = \ldrr{\m^\MWn}$,
+$\Delta^\nMW(\m) = \Delta^\nMW(\drv\m)$, and $(\m^\MWn)' = (\drv\m)^\MWn$
+--- as consequences of Proposition 3.3 as a whole, which might suggest
+that all three genuinely require the permutation $\tau$ constructed in
+part (3).
+
+They do not. The first identity, $\ldrr\m = \ldrr{\m^\MWn}$, follows
+directly from Proposition 3.3(1) (that for every leading index $i$ of the
+chain there exists $j$ at the same depth with strictly larger $b(\Delta_j)$
+--- equivalently, the chain and the leading indices of $\m$ are disjoint
+in the relevant sense) together with the extremal fiber characterization
+(2.2): it suffices to observe that $\m$ and $\m^\MWn$ have the same maximal
+$b$ and maximal $e$ within each depth fiber, which is immediate once the
+chain is known to sit strictly below the fiber's extremal member at every
+depth it touches. No occurrence-level bookkeeping is used.
+
+The second identity, $\Delta^\nMW(\m) = \Delta^\nMW(\drv\m)$, follows from
+the minimality argument occupying the bulk of the proof of Proposition
+3.3(2) (the paragraph establishing that no segment of $\drv\m$ can extend
+the transported chain further than the original chain in $\m$ does).
+Despite sitting inside the proof of part (2) of a proposition whose
+part (3) is the one that needs $\tau$, this minimality argument itself
+uses only the elementary depth-transfer facts recorded as Lemma 2.1 and
+the strict-betweenness fact of Lemma 2.2(1) --- again, no reference to
+$\tau$, $\prevind i$, $\nextind i$, or occurrence identity beyond what
+Lemma 2.1/2.2(1) already provide at the level of segment values.
+
+The third identity, $(\m^\MWn)' = (\drv\m)^\MWn$, looked like the one
+identity that would genuinely need something like the permutation $\tau$:
+unlike the other two, it compares the \emph{derived multisegment
+structure} on both sides (the split of a fiber into ``the last entry''
+versus ``the rest,'' at every depth simultaneously), rather than a single
+extremal fact per fiber, and the natural bijection between $\m^\MWn$'s
+fibers and $\drv\m$'s $\MW$-transform fibers is exactly what $\tau$
+supplies on paper. It, too, does not need $\tau$: all three of
+Corollary 3.4's identities are proved without any occurrence-level
+permutation.
+
+The route avoiding $\tau$ here illustrates a technique with some
+independent interest: rather than exhibiting an explicit bijection
+between the two multisets on either side of the identity, one instead
+proves a \emph{conservation law} --- a per-position additive identity
+tracking exactly how much of each multiset is added or removed at every
+depth touched by the $\MW$-chain, together with a telescoping
+cancellation of the ``transfer'' terms across consecutive chain
+positions (the amount handed off at the end of one chain position's
+window is exactly the amount received at the start of the next) --- and
+closes the identity by additive cancellation once the two conservation
+laws are laid side by side. No map between the two multisets' elements
+is ever named; the equality is pinned by conservation of a count rather
+than by construction of a correspondence. This is a genuinely reusable
+proof pattern whenever an intended bijection is delicate to construct
+explicitly but the underlying quantity obeys a clean local conservation
+law.
+
+\end{document}
