@@ -17,6 +17,7 @@ rev = "v4.32.0"
 name = "Multisegment"
 roots = [
   "Multisegment",
+  "Multisegment.Theorems",
   "Multisegment.Tests",
   "Multisegment.Burge",
   "Multisegment.Greene",

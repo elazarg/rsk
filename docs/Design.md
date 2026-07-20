@@ -362,6 +362,14 @@ inventories live in `docs/BurgeGreene.md` and
 `docs/Schutzenberger.md`; proof-development chronology belongs only in
 their dedicated ledger files.
 
+`Multisegment/Theorems.lean` is a single `alias`-only audit surface, one
+paper-numbered name per Lemma/Proposition/Corollary/Remark/Theorem, pointing
+at the real declaration. Each alias is type-checked against its target, so it
+cannot silently drift from the source statement; it adds no content and is
+not itself a coverage authority. It is a separate Lake root (parallel to
+`Multisegment.Tests`) so it does not create an import cycle with the
+`Multisegment` aggregate root it depends on.
+
 ## 6. Optional-work boundaries
 
 The Burge–Greene and Schützenberger subsystems are not prerequisites of the
