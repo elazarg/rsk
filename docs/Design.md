@@ -362,13 +362,23 @@ inventories live in `docs/BurgeGreene.md` and
 `docs/Schutzenberger.md`; proof-development chronology belongs only in
 their dedicated ledger files.
 
-`Multisegment/Theorems.lean` is a single `alias`-only audit surface, one
-paper-numbered name per Lemma/Proposition/Corollary/Remark/Theorem, pointing
-at the real declaration. Each alias is type-checked against its target, so it
-cannot silently drift from the source statement; it adds no content and is
-not itself a coverage authority. It is a separate Lake root (parallel to
-`Multisegment.Tests`) so it does not create an import cycle with the
-`Multisegment` aggregate root it depends on.
+`Theorems.lean` (repository root, alongside `Multisegment.lean`) is a
+self-contained audit surface: one restated declaration per
+Lemma/Proposition/Corollary/Remark/Theorem, giving the exact statement inline
+and delegating its proof to the real declaration. Because Lean checks the
+delegated proof against the restated type, it cannot silently drift from the
+source statement; it adds no content and is not itself a coverage authority.
+Pure-definition entries (`LMSocle`, `multisegmentWidth`,
+`YoungDiagramDominates`, `MultisegmentRSKLE`, …) are intentionally absent —
+restating a definition's type does not capture its content the way
+restating a theorem's statement does, so those are left to a future
+definitions-only companion file and are referenced by name instead. Lemma
+5.4(2a)'s entry inlines the `private` anchor helper (`minEndAnchor` in
+`Enhanced/Standard.lean`) into its restated conclusion, since the helper's
+name is not visible outside that file; the delegated proof still checks
+because privacy hides the name, not the definitional unfolding.
+It is a separate Lake root (parallel to `Multisegment.Tests`) so it does not
+create an import cycle with the `Multisegment` aggregate root it depends on.
 
 ## 6. Optional-work boundaries
 

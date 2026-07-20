@@ -141,6 +141,9 @@ See `docs/Design.md` §1–§2 for the full scope boundary.
 
 ```text
 Multisegment.lean                  stable paper-facing root
+Theorems.lean                      paper-numbered theorem index (restated
+                                   statements, delegated proofs, separate
+                                   Lake root)
 Multisegment/
   Segment.lean                     segment primitives and endpoint duality
   YoungDiagram.lean                row-length order and diagram utilities
@@ -157,8 +160,6 @@ Multisegment/
   MW/                              MW, inverse, commutation, sharp and duality
   Socle/                           LMSocle interface and Theorem 4.3 equations
   Enhanced/                        §5 algorithms and scoped Proposition 5.3
-  Theorems.lean                    paper-numbered theorem index (`alias`
-                                   audit surface, separate Lake root)
   Tests.lean                       production native_decide regressions
 
 Multisegment/Burge.lean            Burge foundation entry point
